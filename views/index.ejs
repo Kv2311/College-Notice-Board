@@ -12,5 +12,10 @@
     <div class="body">
         This is a newly created website for students, so that they get updated about all the important information related to college, whether it be exams, fests or events.
     </div>
+
+    <% Notices.forEach(Notice => { %>
+        <h2><%= Notice.notice %></h2>
+        <h3><%= Notice.category %></h3>
+    <% }) %>
 </body>
 </html>
