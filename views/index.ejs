@@ -1,21 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>College Notice Board</title>
 </head>
+
 <body>
     <div class="header">
         <h1>Welcome To The College Notice Board</h1>
     </div>
     <div class="body">
-        This is a newly created website for students, so that they get updated about all the important information related to college, whether it be exams, fests or events.
+        This is a newly created website for students, so that they get updated about all the important information
+        related to college, whether it be exams, fests or events.
     </div>
 
-    <% Notices.forEach(Notice => { %>
-        <h2><%= Notice.notice %></h2>
-        <h3><%= Notice.category %></h3>
-    <% }) %>
+    <% if(notice.length===0) { %>
+        <h2>No new notices available right now.</h2>
+        <% } else { %>
+
+            <% notice.forEach(notice=> { %>
+
+                <h2>
+                    <%= notice.title %>
+                </h2>
+                <p>
+                    <%= notice.description %>
+                </p>
+                <h4>
+                    <%= notice.category%>
+                </h4>
+
+                <a href="/notices/<%= notice._id %>">
+                    View Details
+                </a>
+
+                <% }) %>
+
+                    <% } %>
 </body>
+
 </html>

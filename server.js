@@ -1,25 +1,28 @@
 require('dotenv').config();
 
+const Notice = require('./models/Notice');
 const mongoose = require('mongoose');
 const express = require('express');
 const app = express();
 
 app.set('view engine', 'ejs');
 
-const Notices = [
-    {
-        notice: "Mid-Sem Schedule", category: "Examinations"
-    },
-    {
-        notice: "Annual College Fest", category: "Events"
-    },
-    {
-        notice: "Campus Placement Drive", category: "Placements"
-    }
-];
+app.get('/', async (req, res)=>{
+    const notice = await Notice.find().sort({ createdAt: -1 });
 
-app.get('/', (req, res)=>{
-    res.render('index.ejs', { Notices } );
+    res.render('index.ejs', { notice } );
+});
+
+app.get('/notices/:id', async (req, res) => {
+
+    const notice = await Notice.findById(req.params.id);
+
+    if (!notice) {
+        return res.status(404).send("Notice not found");
+    }
+
+    res.render('notice.ejs', { notice });
+
 });
 
 async function startServer() {
@@ -38,3 +41,5 @@ async function startServer() {
 }
 
 startServer();
+
+
