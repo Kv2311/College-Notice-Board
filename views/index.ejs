@@ -5,49 +5,77 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>College Notice Board</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
-    <div class="header">
-        <h1>Welcome To The College Notice Board</h1>
-    </div>
-    <div class="body">
-        This is a newly created website for students, so that they get updated about all the important information
-        related to college, whether it be exams, fests or events.
-    </div>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="/" class="brand">
+                <span class="brand-title">College Notice Board</span>
+                <span class="brand-subtitle">Official Campus Updates &amp; Announcements</span>
+            </a>
+            <a href="/notices/new" class="btn btn-light">+ Add Notice</a>
+        </div>
+    </header>
 
-    <a href="/notices/new">Add New Notice</a>
-    
-    <a href="/">All</a>
-    <a href="/?category=Academics">Academics</a>
-    <a href="/?category=Examinations">Examinations</a>
-    <a href="/?category=Placements">Placements</a>
-    <a href="/?category=Events">Events</a>
+    <main class="container">
+        <section class="hero">
+            <h1>Latest Notices</h1>
+            <p>Stay updated with important announcements about academics, examinations, placements, and campus events.</p>
+        </section>
 
-    <h3>Showing: <%= selectedCategory ? selectedCategory : 'All Notices' %></h3>
-    <% if(notices.length===0) { %>
-        <h2>No new notices available right now.</h2>
+        <section class="toolbar">
+            <nav class="filters" aria-label="Filter notices by category">
+                <a href="/" class="filter-pill <%= !selectedCategory ? 'active' : '' %>">All</a>
+                <a href="/?category=Academics" class="filter-pill <%= selectedCategory === 'Academics' ? 'active' : '' %>">Academics</a>
+                <a href="/?category=Examinations" class="filter-pill <%= selectedCategory === 'Examinations' ? 'active' : '' %>">Examinations</a>
+                <a href="/?category=Placements" class="filter-pill <%= selectedCategory === 'Placements' ? 'active' : '' %>">Placements</a>
+                <a href="/?category=Events" class="filter-pill <%= selectedCategory === 'Events' ? 'active' : '' %>">Events</a>
+            </nav>
+
+            <p class="showing-label">
+                Showing: <strong><%= selectedCategory ? selectedCategory : 'All Notices' %></strong>
+            </p>
+        </section>
+
+        <% if (notices.length === 0) { %>
+            <div class="empty-state">
+                <h2>No notices found</h2>
+                <p>There are no notices in this category right now.</p>
+                <a href="/notices/new" class="btn btn-primary">Add New Notice</a>
+            </div>
         <% } else { %>
+            <div class="notices-grid">
+                <% notices.forEach(notice => { %>
+                    <article class="notice-card">
+                        <div class="card-meta">
+                            <span class="badge badge-<%= notice.category.toLowerCase() %>">
+                                <%= notice.category %>
+                            </span>
+                            <span class="notice-date">
+                                <%= notice.createdAt.toDateString() %>
+                            </span>
+                        </div>
 
-            <% notices.forEach(notice=> { %>
+                        <h2 class="notice-title">
+                            <%= notice.title %>
+                        </h2>
 
-                <h2>
-                    <%= notice.title %>
-                </h2>
-                <p>
-                    <%= notice.description %>
-                </p>
-                <h4>
-                    <%= notice.category%>
-                </h4>
+                        <p class="notice-desc">
+                            <%= notice.description %>
+                        </p>
 
-                <a href="/notices/<%= notice._id %>">
-                    View Details
-                </a>
-
+                        <div class="card-footer">
+                            <a href="/notices/<%= notice._id %>" class="read-more">
+                                View Details &rarr;
+                            </a>
+                        </div>
+                    </article>
                 <% }) %>
-
-                    <% } %>
+            </div>
+        <% } %>
+    </main>
 </body>
 
 </html>
