@@ -18,6 +18,13 @@
 
     <a href="/notices/new">Add New Notice</a>
     
+    <a href="/">All</a>
+    <a href="/?category=Academics">Academics</a>
+    <a href="/?category=Examinations">Examinations</a>
+    <a href="/?category=Placements">Placements</a>
+    <a href="/?category=Events">Events</a>
+
+    <h3>Showing: <%= selectedCategory ? selectedCategory : 'All Notices' %></h3>
     <% if(notice.length===0) { %>
         <h2>No new notices available right now.</h2>
         <% } else { %>

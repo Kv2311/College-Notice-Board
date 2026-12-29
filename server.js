@@ -9,9 +9,15 @@ app.set('view engine', 'ejs');
 app.use(express.urlencoded({ extended: true }));
 
 app.get('/', async (req, res)=>{
-    const notice = await Notice.find().sort({ createdAt: -1 });
+    const selectedCategory = req.query.category;
+    const filter = {};
 
-    res.render('index.ejs', { notice } );
+    if(selectedCategory){
+        filter.category = selectedCategory;
+    }
+
+    const notice = await Notice.find(filter).sort({ createdAt: -1 });
+    res.render('index.ejs', { notice, selectedCategory } );
 });
 
 app.get('/notices/new', (req, res) => {
