@@ -9,15 +9,18 @@ app.set('view engine', 'ejs');
 app.use(express.urlencoded({ extended: true }));
 
 app.get('/', async (req, res)=>{
-    const selectedCategory = req.query.category;
-    const filter = {};
-
-    if(selectedCategory){
-        filter.category = selectedCategory;
+    try {
+        const selectedCategory = req.query.category;
+        const filter = {};
+        if (selectedCategory) {
+            filter.category = selectedCategory;
+        }
+        const notices = await Notice.find(filter).sort({ createdAt: -1 });
+        res.render('index.ejs', { notices, selectedCategory });
+    } catch (error) {
+        console.error(error.message);
+        res.status(500).send("Error loading notices");
     }
-
-    const notice = await Notice.find(filter).sort({ createdAt: -1 });
-    res.render('index.ejs', { notice, selectedCategory } );
 });
 
 app.get('/notices/new', (req, res) => {
@@ -43,13 +46,16 @@ app.post('/notices', async (req, res) => {
 
 app.get('/notices/:id', async (req, res) => {
 
-    const notice = await Notice.findById(req.params.id);
-
-    if (!notice) {
-        return res.status(404).send("Notice not found");
+    try {
+        const notice = await Notice.findById(req.params.id);
+        if (!notice) {
+            return res.status(404).send("Notice not found");
+        }
+        res.render('notice.ejs', { notice });
+    } catch (error) {
+        console.error(error.message);
+        res.status(400).send("Invalid notice ID");
     }
-
-    res.render('notice.ejs', { notice });
 
 });
 

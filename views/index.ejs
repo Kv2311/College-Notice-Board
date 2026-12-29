@@ -25,11 +25,11 @@
     <a href="/?category=Events">Events</a>
 
     <h3>Showing: <%= selectedCategory ? selectedCategory : 'All Notices' %></h3>
-    <% if(notice.length===0) { %>
+    <% if(notices.length===0) { %>
         <h2>No new notices available right now.</h2>
         <% } else { %>
 
-            <% notice.forEach(notice=> { %>
+            <% notices.forEach(notice=> { %>
 
                 <h2>
                     <%= notice.title %>
