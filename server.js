@@ -6,11 +6,33 @@ const express = require('express');
 const app = express();
 
 app.set('view engine', 'ejs');
+app.use(express.urlencoded({ extended: true }));
 
 app.get('/', async (req, res)=>{
     const notice = await Notice.find().sort({ createdAt: -1 });
 
     res.render('index.ejs', { notice } );
+});
+
+app.get('/notices/new', (req, res) => {
+    res.render('new.ejs');
+});
+
+app.post('/notices', async (req, res) => {
+    try {
+        const { title, description, category } = req.body;
+
+        await Notice.create({
+            title,
+            description,
+            category
+        });
+
+        res.redirect('/');
+    } catch (error) {
+        console.error(error.message);
+        res.status(400).send("Error creating notice: " + error.message);
+    }
 });
 
 app.get('/notices/:id', async (req, res) => {
