@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Notice</title>
+</head>
+<body>
+    <form action="/notices/<%= notice._id %>/edit" method="POST">
+        <input type="text" name="title" value="<%= notice.title %>" required>
+        <textarea name="description" required><%= notice.description %></textarea>
+        <select name="category" required>
+            <option value="Academics" <%= notice.category === 'Academics' ? 'selected' : '' %>>Academics</option>
+            <option value="Examinations" <%= notice.category === 'Examinations' ? 'selected' : '' %>>Examinations</option>
+            <option value="Placements" <%= notice.category === 'Placements' ? 'selected' : '' %>>Placements</option>
+            <option value="Events" <%= notice.category === 'Events' ? 'selected' : '' %>>Events</option>
+        </select> 
+        <button type="submit">Update Notice</button>
+    </form>
+    <a href="/notices/<%= notice._id %>">Cancel</a>
+</body>
+</html>

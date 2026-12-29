@@ -47,6 +47,42 @@ app.get('/notices/:id', async (req, res) => {
 
 });
 
+app.get('/notices/:id/edit', async (req, res) => {
+    try {
+        const notice = await Notice.findById(req.params.id);
+
+        if (!notice) {
+            return res.status(404).send("Notice not found");
+        }
+
+        res.render('edit.ejs', { notice });
+    } catch (error) {
+        console.error(error.message);
+        res.status(400).send("Invalid notice ID");
+    }
+});
+
+app.post('/notices/:id/edit', async (req, res) => {
+    try {
+        const { title, description, category } = req.body;
+
+        const updatedNotice = await Notice.findByIdAndUpdate(
+            req.params.id,
+            { title, description, category },
+            { runValidators: true }
+        );
+
+        if (!updatedNotice) {
+            return res.status(404).send("Notice not found");
+        }
+
+        res.redirect(`/notices/${req.params.id}`);
+    } catch (error) {
+        console.error(error.message);
+        res.status(400).send("Error updating notice: " + error.message);
+    }
+});
+
 async function startServer() {
     try {
         await mongoose.connect(process.env.MONGO_URI);
