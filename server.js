@@ -83,6 +83,21 @@ app.post('/notices/:id/edit', async (req, res) => {
     }
 });
 
+app.post('/notices/:id/delete', async(req, res)=>{
+    try{
+        const deletedNotice = await Notice.findByIdAndDelete(req.params.id);
+
+        if(!deletedNotice){
+            return res.status(404).send("Notice not found");
+        }
+
+        res.redirect('/');
+    } catch(error){
+        console.error(error.message);
+        res.status(400).send("Error deleting notice: " + error.message);
+    }
+});
+
 async function startServer() {
     try {
         await mongoose.connect(process.env.MONGO_URI);
